@@ -26,16 +26,32 @@ class Book extends LibraryItem {
     this.pages = pages
   }
   getDescription() {
-    return
+    return `${super.getDescription()} by ${this.author}, ${this.pages} pages`
   }
 }
 
-class DVD {
-
+class DVD extends LibraryItem {
+  constructor(title, year, director, runtime) {
+    super(title, year)
+    this.director = director
+    this.runtime = runtime
+  }
+  runTime() {
+    return this.runtime
+  }
+  getDescription() {
+    return `${this.title} (${this.year}) directed by ${this.director}, ${this.runtime} min`
+  }
 }
 
-class Magazine {
-
+class Magazine extends LibraryItem {
+  constructor(title, year, issue) {
+    super(title, year)
+    this.issue = issue
+  }
+  getDescription() {
+    return `${this.title} (${this.year}) Issue #${this.issue}`
+  }
 }
 
 module.exports = {
